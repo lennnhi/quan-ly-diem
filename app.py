@@ -9,7 +9,7 @@ data = {"Họ Tên": ["Ánh", "Bảo", "Châu", "Dũng", "Hạnh",
         "Giữa Kỳ": [8, 9, 6, 9, 6.5, 4, 9, 9.5, 7, 9],
         "Cuối Kỳ": [8, 9.5, 6, 9, 7, 4, 9, 10, 7, 9],}
 df = pd.DataFrame(data)
-df["Tổng kết"] = (df["Chuyên cần"] * 0.2
+df["Tổng kết"] = (df["Chuyên cần"] * 0.
                   + df["Giữa Kỳ"] * 0.3
                   + df["Cuối Kỳ"] * 0.5).round(2)
 def xep_loai(diem):
