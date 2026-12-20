@@ -1,5 +1,8 @@
 import streamlit as st
 import pandas as pd
+import streamlit as st
+import pandas as pd
+import matplotlib.pyplot as plt
 data = {"Họ Tên": ["Ánh", "Bảo", "Châu", "Dũng", "Hạnh",
                "Lâm", "Mạnh", "Nhi", "Phong", "Trinh"],
         "Chuyên cần": [9, 10, 8, 10, 7, 5, 9, 8, 8, 6],
@@ -38,3 +41,13 @@ st.write(f"- Giữa kỳ: {sv['Giữa Kỳ']:g}")
 st.write(f"- Cuối kỳ: {sv['Cuối Kỳ']:g}")
 st.write(f"- Điểm tổng kết: {sv['Tổng kết']:g}")
 st.write(f"- Xếp loại: {sv['Xếp loại']}")
+st.subheader("Biểu đồ điểm tổng kết")
+fig, ax = plt.subplots(figsize=(9, 5))
+ax.bar(df["Họ Tên"], df["Tổng kết"], color="cornflowerblue")
+ax.set_title("Điểm tổng kết của 10 sinh viên")
+ax.set_xlabel("Tên sinh viên")
+ax.set_ylabel("Điểm tổng kết")
+ax.set_ylim(0, 10)
+st.pyplot(fig)
+st.markdown("---")
+st.caption("Người tạo: Lê Nguyễn Ngọc Nhi - MSSV: 042308009058")
