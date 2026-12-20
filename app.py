@@ -21,3 +21,12 @@ def xep_loai(diem):
 df["Xếp loại"] = df["Tổng kết"].apply(xep_loai)
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 st.dataframe(df)
+st.subheader("Thống kê")
+diem_tb = df["Tổng kết"].mean()
+sv_cao = df.loc[df["Tổng kết"].idxmax()]
+sv_thap = df.loc[df["Tổng kết"].idxmin()]
+so_dat = (df["Tổng kết"] >= 5).sum()
+st.write(f"**Điểm trung bình của lớp:** {diem_tb:.2f}")
+st.write(f"**Điểm tổng kết cao nhất:** {sv_cao['Họ Tên']} ({sv_cao['Tổng kết']})")
+st.write(f"**Điểm tổng kết thấp nhất:** {sv_thap['Họ Tên']} ({sv_thap['Tổng kết']})")
+st.write(f"**Số sinh viên đạt:** {so_dat}/{len(df)}")
