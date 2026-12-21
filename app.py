@@ -1,11 +1,11 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
-data = {"Họ Tên": ["Ánh", "Bảo", "Châu", "Dũng", "Hạnh",
-               "Lâm", "Mạnh", "Nhi", "Phong", "Trinh"],
+data = {"Họ Tên": ["Nguyễn Ngọc Ánh", "Lê Nguyễn Tấn Bảo", "Phạm Minh Châu", "Lê Văn Dũng", "Trần Thị Hồng Hạnh",
+                   "Bùi Văn Lâm", "Phan Đức Mạnh", "Lê Nguyễn Ngọc Nhi", "Nguyễn Văn Phong", "Lê Ngọc Trinh"],
         "Chuyên cần": [9, 10, 8, 10, 7, 5, 9, 8, 8, 6],
         "Giữa Kỳ": [8, 9, 6, 9, 6.5, 4, 9, 9.5, 7, 9],
-        "Cuối Kỳ": [8, 9.5, 6, 9, 7, 4, 9, 10, 7, 9],}
+        "Cuối Kỳ": [8, 9.5, 6, 9, 7, 4, 9, 10, 7, 9]}
 df = pd.DataFrame(data)
 df["Tổng kết"] = (df["Chuyên cần"] * 0.2 + df["Giữa Kỳ"] * 0.3 + df["Cuối Kỳ"] * 0.5).round(2)
 def xep_loai(diem):
