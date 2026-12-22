@@ -7,7 +7,10 @@ data = {"Họ Tên": ["Nguyễn Ngọc Ánh", "Lê Nguyễn Tấn Bảo", "Phạ
         "Giữa Kỳ": [8, 9, 6, 9, 6.5, 4, 9, 9.5, 7, 9],
         "Cuối Kỳ": [8, 9.5, 6, 9, 7, 4, 9, 10, 7, 9]}
 df = pd.DataFrame(data)
-df.insert(0, "STT", range(1, 11))
+df = df.reset_index(drop=True)
+if "STT" in df.columns:
+    df = df.drop(columns=["STT"])
+df.insert(0, "STT", range(1, len(df) + 1))
 df["Tổng kết"] = (df["Chuyên cần"] * 0.2 + df["Giữa Kỳ"] * 0.3 + df["Cuối Kỳ"] * 0.5).round(2)
 def xep_loai(diem):
     if diem >= 8.5:
